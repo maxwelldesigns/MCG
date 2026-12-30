@@ -1,38 +1,188 @@
-.App {
-  text-align: center;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.container {
+  display: flex;
+  justify-content: center;
+
+  margin-left: 32px;
+  margin-right: 32px;
+  height: 100vh;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.title-screen {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+h1 {
+  padding-bottom: 56px;
+}
+
+.start-btn {
+  padding: 16px;
+  width: 120px;
+  height: 56px;
+  font-size: 16px;
+}
+
+.welcome-message {
+  padding-bottom: 16px;
+}
+
+.how-many-players {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.players-form {
   display: flex;
   flex-direction: column;
   align-items: center;
+}
+
+.how-many-cards {
+  display: flex;
+  flex-direction: column;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.cards-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.form-label {
+  font-size: 32px;
+  margin-bottom: 32px;
+}
+
+.form-options {
+  height: 32px;
+  width: 272px;
+  padding-left: 8px;
+  padding-right: 8px;
+  border-radius: 8px;
+}
+
+.game-screen {
+  display: flex;
+  flex-direction: column;
+  /* justify-content: space-between; */
+  width: 100vw;
+  padding-top: 32px;
+  padding-bottom: 32px;
+}
+
+.player-name {
+  font-size: 24px;
+}
+
+.player {
+  display: inline-block;
+}
+.inactive--player {
+  display: inline-block;
+  opacity: 10%;
+}
+
+.player-container {
+  display: flex;
+  justify-content: space-between;
+}
+
+.current-turn {
+  padding-left: 8px;
+}
+
+.score-and-turns {
+  display: inline-block;
+  flex-direction: column;
+  width: auto;
+  padding-left: 8px;
+}
+
+.icon-and-scores {
+  display: flex;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.table {
+  display: flex;
+  flex-wrap: wrap;
+  flex-grow: 1;
+  border: 4px solid red;
+  margin: 24px 64px;
+}
+/* .table {
+  display: flex;
+  justify-content: space-around;
+  height: 100px;
+  border: 4px solid red;
+  flex-grow: 1;
+  margin: 24px 64px;
+} */
+
+.column-cards {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+}
+
+.concealed-card,
+.revealed-card {
+  width: 80px;
+  min-height: 80px;
+  max-height: 100px;
+  margin: 20px 20px;
+}
+
+.inputfield-container {
+  margin-bottom: 16px;
+}
+
+.input-usernames {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.input-usernames-form {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.inputfield-name {
+  height: 32px;
+  width: 272px;
+  padding-left: 8px;
+  padding-right: 8px;
+  border-radius: 8px;
+  border: 1px solid black;
+  margin-left: 24px;
+}
+
+.btn {
+  background-color: #f2f2f2;
+  border-radius: 8px;
+  border: 0;
+  width: 80px;
+  height: 32px;
+  font-size: 12px;
+  margin-left: 16px;
+}
+
+.btn--drop-out,
+.game-counter {
+  opacity: 1%;
 }
