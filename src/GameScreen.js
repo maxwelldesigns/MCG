@@ -1,4 +1,4 @@
-import { useState } from "react";
+// import { useState } from "react";
 import { useEffect } from "react";
 
 import Player from "./Player";
@@ -140,7 +140,7 @@ function Table({
   // const [randomCards, setRandomCards] = useState([]);
   // const [openCards, setOpenCard] = useState([]);
   // const [activeCardIds, setActiveCardIds] = useState([]);
-  const [matchedCards, setMatchedCards] = useState([]);
+  // const [matchedCards, setMatchedCards] = useState([]);
 
   // players.map((obj) => {
   //   const isCurrentPlayer = currentPlayer === obj.id ? true : false;

@@ -1,4 +1,4 @@
-import { useReducer, useState } from "react";
+import { useReducer } from "react";
 import GameScreen from "./GameScreen";
 import InputUsernames from "./InputUsernames";
 import TitleScreen from "./TitleScreen";
@@ -142,8 +142,8 @@ function Home() {
       players,
       fieldCounter,
       confirmedFields,
-      turn,
-      index,
+      // turn,
+      // index,
       currentPlayer,
       tableCards,
       activeCardsIDs,

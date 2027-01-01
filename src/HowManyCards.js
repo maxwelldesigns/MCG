@@ -9,15 +9,18 @@ function HowManyCards({
   minCards,
   setNumberOfCards,
 }) {
-  useEffect(function () {
-    if (numberOfPlayers === 2) {
-      dispatch({ type: "no. cards change", payload: minCards[0] });
-    } else if (numberOfPlayers === 3) {
-      dispatch({ type: "no. cards change", payload: minCards[1] });
-    } else if (numberOfPlayers === 4) {
-      dispatch({ type: "no. cards change", payload: minCards[2] });
-    }
-  }, []);
+  useEffect(
+    function () {
+      if (numberOfPlayers === 2) {
+        dispatch({ type: "no. cards change", payload: minCards[0] });
+      } else if (numberOfPlayers === 3) {
+        dispatch({ type: "no. cards change", payload: minCards[1] });
+      } else if (numberOfPlayers === 4) {
+        dispatch({ type: "no. cards change", payload: minCards[2] });
+      }
+    },
+    [dispatch, numberOfPlayers, minCards],
+  );
 
   // console.log(numberOfCards, typeof numberOfCards);
   // console.log(numberOfPlayers, "number of players", typeof numberOfPlayers);
