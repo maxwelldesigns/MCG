@@ -1,4 +1,4 @@
-import { useReducer } from "react";
+import { useReducer, useEffect } from "react";
 import GameScreen from "./GameScreen";
 import InputUsernames from "./InputUsernames";
 import TitleScreen from "./TitleScreen";
@@ -151,6 +151,7 @@ function Home() {
     },
     dispatch,
   ] = useReducer(reducer, initialState);
+
   // console.log(currentPlayer);
   // const [activePage, setActivePage] = useState("titlescreen");
   // const playersOpt = [2, 3, 4];
