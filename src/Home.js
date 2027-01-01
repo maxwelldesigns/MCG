@@ -1,4 +1,4 @@
-import { useReducer, useEffect } from "react";
+import { useReducer } from "react";
 import GameScreen from "./GameScreen";
 import InputUsernames from "./InputUsernames";
 import TitleScreen from "./TitleScreen";
