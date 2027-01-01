@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 
 function HowManyCards({
+  dispatch,
   onSubmitCards,
   numberOfPlayers,
   numberOfCards,
@@ -10,11 +11,11 @@ function HowManyCards({
 }) {
   useEffect(function () {
     if (numberOfPlayers === 2) {
-      setNumberOfCards(minCards[0]);
+      dispatch({ type: "no. cards change", payload: minCards[0] });
     } else if (numberOfPlayers === 3) {
-      setNumberOfCards(minCards[1]);
+      dispatch({ type: "no. cards change", payload: minCards[1] });
     } else if (numberOfPlayers === 4) {
-      setNumberOfCards(minCards[2]);
+      dispatch({ type: "no. cards change", payload: minCards[2] });
     }
   }, []);
 
@@ -24,36 +25,23 @@ function HowManyCards({
     <div className="how-many-cards">
       <form
         className="cards-form"
-        onSubmit={(e) => {
-          onSubmitCards(e);
-        }}
+        // onSubmit={(e) => {
+        //   onSubmitCards(e);
+        // }}
+        onSubmit={() => dispatch({ type: "inputusernames" })}
       >
         <label className="form-label">
           How many cards do you want in the deck?
         </label>
         <select
           className="form-options"
-          onChange={(e) => onNumberOfCards(e)}
+          // onChange={(e) => onNumberOfCards(e)}
+          onChange={(e) =>
+            dispatch({ type: "no. cards change", payload: e.target.value })
+          }
           //   value={numberOfPlayers}
           //   onChange={(e) => onSelectChange(e)}
         >
-          {/* {numberOfPlayers === 2 ? (
-            <>
-              {minCards.map((num) => (
-                <option value={num} key={num}>
-                  {num}
-                </option>
-              ))}
-            </>
-          ) : (
-            <>
-              {minCards.slice(1).map((num) => (
-                <option value={num} key={num}>
-                  {num}
-                </option>
-              ))}
-            </>
-          )} */}
           {numberOfPlayers === 2 && (
             <>
               {minCards.map((num) => (

@@ -2,11 +2,12 @@ import currentPlayerTurn from "./currentplayericon.png";
 import playerIcon from "./user-square.png";
 
 function Player({ name, currentPlayer, score, turn, id, className }) {
+  // console.log(turn);
   return (
     <div className={className}>
       <div className="name--and--current-turn">
         <PlayerName name={name} />
-        <CurrentTurn />
+        <CurrentTurn id={id} currentPlayer={currentPlayer} />
       </div>
 
       <div className="icon-and-scores">
@@ -22,9 +23,13 @@ function Player({ name, currentPlayer, score, turn, id, className }) {
 function PlayerName({ name }) {
   return <span className="player-name">{name}</span>;
 }
-function CurrentTurn() {
+function CurrentTurn({ id, currentPlayer }) {
+  // console.log(id, currentPlayer);
+  const isCurrent = id === currentPlayer;
   return (
-    <img src={currentPlayerTurn} alt="star icon" className="current-turn" />
+    isCurrent && (
+      <img src={currentPlayerTurn} alt="star icon" className="current-turn" />
+    )
   );
 }
 
@@ -33,6 +38,7 @@ function PlayerIcon() {
 }
 
 function ScoreAndTurns({ score, turn }) {
+  // console.log(turn);
   return (
     <div className="score-and-turns">
       <p>Score: {score}</p>

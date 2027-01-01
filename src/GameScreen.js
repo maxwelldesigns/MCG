@@ -38,6 +38,7 @@ const cardsArr = [
 // console.log(cardsArr);
 
 function GameScreen({
+  dispatch,
   cards,
   numberOfPlayers,
   numberOfCards,
@@ -45,10 +46,14 @@ function GameScreen({
   currentPlayer,
   setCurrentPlayer,
   player,
+  tableCards,
+  activeCardsIDs,
+  openCards,
   score0,
   setScore0,
   onAddPoints,
 }) {
+  // console.log(currentPlayer);
   // console.log(numberOfCards, typeof numberOfCards, "gamescreen");
   // console.log(numberOfPlayers, typeof numberOfPlayers, "gamescreen");
   // console.log("PLAYERSSSSSSS", players);
@@ -64,7 +69,7 @@ function GameScreen({
         <InsertPlayers
           players={players}
           currentPlayer={currentPlayer}
-          score={score0}
+          // score={score0}
         />
       </div>
       <Table
@@ -74,9 +79,13 @@ function GameScreen({
         setCurrentPlayer={setCurrentPlayer}
         player={player}
         players={players}
-        score0={score0}
-        setScore0={setScore0}
-        onAddPoints={onAddPoints}
+        tableCards={tableCards}
+        dispatch={dispatch}
+        activeCardsIDs={activeCardsIDs}
+        openCards={openCards}
+        // score0={score0}
+        // setScore0={setScore0}
+        // onAddPoints={onAddPoints}
       >
         {/* <ColumnOfCards>
           <Card cards={cards} />
@@ -93,15 +102,18 @@ function GameScreen({
 function InsertPlayers({ players, currentPlayer, score }) {
   return (
     <div className="player-container">
-      {players.map((obj) => {
-        const isCurrentPlayer = currentPlayer === obj.id ? true : false;
+      {players.map((obj, i) => {
+        // console.log(obj.turn);
+        const isCurrentPlayer = obj.index === currentPlayer;
         return (
           <Player
+            key={obj.username}
             name={obj.username}
-            currentPlayer={obj.currentPlayer}
-            id={obj.id}
+            // currentPlayer={obj.currentPlayer}
+            id={obj.index}
             score={obj.score}
             turn={obj.turn}
+            currentPlayer={currentPlayer}
             className={isCurrentPlayer ? "player" : "inactive--player"}
           />
         );
@@ -111,83 +123,76 @@ function InsertPlayers({ players, currentPlayer, score }) {
 }
 
 function Table({
+  dispatch,
   numberOfCards,
   currentPlayer,
   numberOfPlayers,
   setCurrentPlayer,
+  tableCards,
+  activeCardsIDs,
+  openCards,
   players,
   player,
   score0,
   setScore0,
   onAddPoints,
 }) {
-  const [randomCards, setRandomCards] = useState([]);
-  const [openCards, setOpenCard] = useState([]);
-  const [activeCardIds, setActiveCardIds] = useState([]);
+  // const [randomCards, setRandomCards] = useState([]);
+  // const [openCards, setOpenCard] = useState([]);
+  // const [activeCardIds, setActiveCardIds] = useState([]);
   const [matchedCards, setMatchedCards] = useState([]);
 
   // players.map((obj) => {
   //   const isCurrentPlayer = currentPlayer === obj.id ? true : false;
   // });
 
-  // console.log(randomCards);
+  console.log("tableCards", tableCards);
 
   // console.log("Last card", activeCardIds?.at(-1));
 
   // console.log("first card", activeCardIds[0]);
 
-  console.log("Active card", activeCardIds);
+  console.log("Active card", activeCardsIDs);
   console.log("Opened card", openCards);
+  console.log("current player", currentPlayer);
+
   useEffect(() => {
-    console.log("Score0", score0);
+    // console.log("Score0", score0);
 
     const rndmArr = Array.from(
       { length: numberOfCards },
       (_, i) => cardsArr[Math.floor(Math.random() * cardsArr.length)],
     );
-    // console.log(rndmArr);
+    console.log(rndmArr);
 
-    function handleTable(rndmArr) {
-      setRandomCards((prev) => [...prev, ...rndmArr]);
-    }
-    handleTable(rndmArr);
-  }, [numberOfCards]);
+    // setRandomCards((prev) => [...prev, ...rndmArr]);
+    dispatch({ type: "set table", payload: rndmArr });
+  }, [numberOfCards, dispatch]);
 
-  const cards = randomCards.map((card, i) => {
-    const isActive = activeCardIds.includes(card.id);
+  const cards = tableCards.map((card, i) => {
+    // const isActive = activeCardsIDs.includes(card.id);
     const isOpened = openCards?.includes(i);
-    const isMatched = matchedCards.includes(i);
+    // const isMatched = matchedCards.includes(i);
 
     return (
       <div
         key={i}
         onClick={() => {
-          // if (activeCardIds) {
-          //   // if (activeCardIds[i] === activeCardIds[i + 1]) {
-          //   // }
-          //   // setActiveCardIds((prev) =>
-          //   //   isActive
-          //   //     ? prev.filter((id) => id !== card.id)
-          //   //     : [...prev, card.id],
-          //   // );
-          //   setActiveCardIds((prev) => [...prev, card.id]);
-          //   setOpenCard((prev) => [...prev, i]);
-          // }
-          // setActiveCardIds((prev) => );
-
           // First index in the open cards array is not equal to the current one (second index)
           const isWrong = openCards[0] !== i;
 
           // First id in the active cards array is equal to the current one (second id)
-          const isCorrect = activeCardIds[0] === card.id;
+          const isCorrect = activeCardsIDs[0] === card.id;
 
           // Always add the current id and index to their respective arrays
-          setActiveCardIds((prev) => [...prev, card.id]);
-          setOpenCard((prev) => [...prev, i]);
+          // setActiveCardIds((prev) => [...prev, card.id]);
+          // setOpenCard((prev) => [...prev, i]);
+          dispatch({ type: "active card", payload: card.id });
+          dispatch({ type: "open card", payload: i });
 
           // Then on the second click of a card check for right and wrong
           // Match
-          if (activeCardIds.length === 1 && isCorrect) {
+          if (activeCardsIDs.length === 1 && isCorrect) {
             console.log("correct");
 
             // Add score
@@ -195,27 +200,32 @@ function Table({
             // if (currentPlayer === players[currentPlayer].id) {
             //   setScore0((prev) => (isCorrect ? prev + 10 : prev));
             // } else console.log("nah buddy");
-            onAddPoints(currentPlayer, 10);
+            // onAddPoints(currentPlayer, 10);
+            dispatch({
+              type: "add points",
+              payload: 10,
+            });
 
-            setCurrentPlayer((prev) =>
-              prev < numberOfPlayers - 1 ? prev + 1 : 0,
-            );
+            // setCurrentPlayer((prev) =>
+            //   prev < numberOfPlayers - 1 ? prev + 1 : 0,
+            // );
 
             // After a while change the arrays back to default
-            setTimeout(() => setActiveCardIds([]), 3000);
-            setTimeout(() => setOpenCard([]), 3000);
+            setTimeout(() => dispatch({ type: "reset active card" }), 1000);
+            setTimeout(() => dispatch({ type: "reset open card" }), 1000);
+
+            dispatch({ type: "add turns", payload: 1 });
 
             // Not a match
-          } else if (activeCardIds.length === 1 && isWrong) {
+          } else if (activeCardsIDs.length === 1 && isWrong) {
             console.log("wrong");
 
-            setCurrentPlayer((prev) =>
-              prev < numberOfPlayers - 1 ? prev + 1 : 0,
-            );
-
             // After a while change the arrays back to default
-            setTimeout(() => setActiveCardIds([]), 3000);
-            setTimeout(() => setOpenCard([]), 3000);
+            setTimeout(() => dispatch({ type: "reset active card" }), 1000);
+            setTimeout(() => dispatch({ type: "reset open card" }), 1000);
+
+            dispatch({ type: "add turns", payload: 1 });
+            dispatch({ type: "switch current player" });
           }
         }}
       >
@@ -224,15 +234,7 @@ function Table({
     );
   });
 
-  return (
-    <div className="table">
-      {/* {Array.from(
-        { length: numberOfCards },
-        (_, i) => cards[Math.floor(Math.random() * cards.length)],
-      )} */}
-      {cards}
-    </div>
-  );
+  return <div className="table">{cards}</div>;
 }
 
 export default GameScreen;
@@ -244,7 +246,7 @@ const ShowCardSide = ({ card, isActive, num }) => {
         <img src={card} alt="front of the card" className="revealed-card" />
       ) : (
         <>
-          {num}
+          {/* {num} */}
           <img
             src={concealedCard}
             alt="back of a card"
@@ -255,21 +257,3 @@ const ShowCardSide = ({ card, isActive, num }) => {
     </div>
   );
 };
-
-// ShowCardSide.propTypes = {
-//   card: PropTypes.string.isRequired,
-//   isActive: PropTypes.bool.isRequired,
-// };
-
-// function trueLogger() {
-//   console.log("match");
-// }
-// function falseLogger() {
-//   console.log("false");
-// }
-
-// function matchCards(activeCardIds) {
-//   if (activeCardIds[0] === activeCardIds[1]) {
-//     console.log("match");
-//   } else console.log("not a match");
-// }

@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+// import { useEffect, useState } from "react";
 
 function InputUsernames({
+  dispatch,
   numberOfPlayers,
   player,
   players,
@@ -25,20 +26,14 @@ function InputUsernames({
       <div>
         {Array.from({ length: fieldCounter }, (_, i) => (
           <CreateInputFieldAndButtons
+            dispatch={dispatch}
             key={i}
             id={i}
-            onChangeUsername={onChangeUsername}
-            onAddPlayers={onAddPlayers}
+            // onChangeUsername={onChangeUsername}
+            // onAddPlayers={onAddPlayers}
             isConfirmed={confirmedFields.includes(i)}
           />
         ))}
-        {/* {
-          <CreateInputFieldAndButtons
-            onChangeUsername={onChangeUsername}
-            onAddPlayers={onAddPlayers}
-            onCreateInputFieldsAndButtons={onCreateInputFieldsAndButtons}
-          />
-        } */}
       </div>
     </form>
 
@@ -50,6 +45,7 @@ function InputUsernames({
 export default InputUsernames;
 
 function CreateInputFieldAndButtons({
+  dispatch,
   onChangeUsername,
   onAddPlayers,
   isConfirmed,
@@ -63,30 +59,25 @@ function CreateInputFieldAndButtons({
         className="inputfield-name"
         type="text"
         placeholder="What's your name"
-        onChange={(e) => {
-          onChangeUsername(e, id);
-        }}
+        onChange={(e) =>
+          dispatch({ type: "username change", payload: e.target.value })
+        }
         disabled={isConfirmed}
       />
       <button
         id={id}
         className="btn btn-confirm"
-        onClick={(e) => {
-          onAddPlayers(e, id);
-        }}
+        // onClick={(e) => {
+        //   onAddPlayers(e, id);
+        // }}
+        onClick={(e) =>
+          dispatch({ type: "add players", payload: { e: e, id: id } })
+        }
         disabled={isConfirmed}
       >
         Confirm
       </button>
-      <button className="btn btn--drop-out">Drop out</button>
-    </div>
-  );
-}
-
-function onCreateInputFieldsAndButtons() {
-  return (
-    <div>
-      <CreateInputFieldAndButtons />;
+      {/* <button className="btn btn--drop-out">Drop out</button> */}
     </div>
   );
 }

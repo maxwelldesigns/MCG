@@ -91,7 +91,7 @@ h1 {
 }
 .inactive--player {
   display: inline-block;
-  opacity: 10%;
+  opacity: 50%;
 }
 
 .player-container {
